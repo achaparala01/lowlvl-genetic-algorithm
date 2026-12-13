@@ -38,7 +38,7 @@ class Model:
         return input
 
     @classmethod
-    def loss(cls, predicted, actual):
+    def loss(cls, predicted, actual): #loss function CHANGE HERE
         return float(actual-predicted)**2
 
     def run_tests(self, testing_input, testing_answers):
