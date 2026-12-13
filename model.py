@@ -37,7 +37,6 @@ class Model:
             #activation function ADD HERE:
 
         return input
-
     
 
     
@@ -49,19 +48,19 @@ class Model:
             "biases" : [b.tolist() for b in self.biases],
             }
     
-    def save(self):
-        with open("model.json", "w") as f:
-            json.dump((self.to_dict), f, indent=2)
+    def save(self, file_name_json):
+        with open(file_name_json, "w") as f:
+            json.dump(self.to_dict(), f, indent=2)
 
     @classmethod
-    def from_dict(self): #convert JSON friendly lists back to arrays
+    def from_dict(cls, d): #convert JSON friendly lists back to arrays
         model = cls(d["struct"])
         model.weights = [np.array(w, dtype=float) for w in d["weights"]]
         model.biases  = [np.array(b, dtype=float) for b in d["biases"]]
         return model #makes a new model and returns (for reassignment)
             
     @classmethod
-    def load(self, file_name_json):
+    def load(cls, file_name_json):
         with open(file_name_json) as f:    
             return cls.from_dict(json.load(f))
         
