@@ -37,6 +37,10 @@ class Model:
             #activation function ADD HERE:
 
         return input
+
+    @classmethod
+    def loss(cls, predicted, actual):
+        return float(actual-predicted)**2
     
 
     
