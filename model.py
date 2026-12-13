@@ -3,7 +3,7 @@ import json
 
 class Model:
 
-    #creation functions:
+    #CREATION FUNCTIONS:
     def __init__(self, struct): #np representation of structure e.g. [2,4,7,2]
         self.struct = struct
         self.weights = [] #weights and biases start from self.struct[1]
@@ -23,7 +23,7 @@ class Model:
         self.biases = biases
 
 
-    #calculation and testing:
+    #CALCULATION AND TESTING:
     def forward_pass(self, input):
         if len(input)!=self.struct[0]:
             raise ValueError("Input array size does not match input layer")
@@ -35,16 +35,23 @@ class Model:
             #out = in*w + b
             input = biases+(weights@input)
             #activation function ADD HERE:
-
         return input
 
     @classmethod
     def loss(cls, predicted, actual):
         return float(actual-predicted)**2
+
+    def run_tests(self, testing_input, testing_answers):
+        if len(testing_input)!=len(testing_answers):
+            raise ValueError("test input and output size do not match")
+        loss = 0
+        for test_num in range(len(testing_input)):
+            loss+=self.loss(self.forward_pass(testing_input[test_num]), testing_answers[test_num])
+        return loss/float(len(testing_input)) #returns average loss per test
     
 
     
-    #other:
+    #OTHER:
     def to_dict(self): #convert arrays to lists to be JSON friendly
         return {
             "struct" : self.struct,
