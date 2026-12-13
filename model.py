@@ -1,4 +1,5 @@
 import numpy as np
+import json
 
 class Model:
 
@@ -22,7 +23,7 @@ class Model:
         self.biases = biases
 
 
-    #calculation and training:
+    #calculation and testing:
     def forward_pass(self, input):
         if len(input)!=self.struct[0]:
             raise ValueError("Input array size does not match input layer")
@@ -36,15 +37,42 @@ class Model:
             #activation function ADD HERE:
 
         return input
-                
+
+    
 
     
     #other:
+    def to_dict(self): #convert arrays to lists to be JSON friendly
+        return {
+            "struct" : self.struct,
+            "weights" : [w.tolist() for w in self.weights],
+            "biases" : [b.tolist() for b in self.biases],
+            }
+    
     def save(self):
-        pass
+        with open("model.json", "w") as f:
+            json.dump((self.to_dict), f, indent=2)
 
+    @classmethod
+    def from_dict(self): #convert JSON friendly lists back to arrays
+        model = cls(d["struct"])
+        model.weights = [np.array(w, dtype=float) for w in d["weights"]]
+        model.biases  = [np.array(b, dtype=float) for b in d["biases"]]
+        return model #makes a new model and returns (for reassignment)
+            
+    @classmethod
     def load(self, file_name_json):
-        pass
-
+        with open(file_name_json) as f:    
+            return cls.from_dict(json.load(f))
+        
     def __len__(self):
         return len(self.struct)
+
+    def __str__(self):
+        return " ".join(map(str, self.struct))
+
+    def __repr__(self):
+        return json.dumps(self.to_dict())
+
+
+        
