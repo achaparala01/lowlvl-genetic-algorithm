@@ -41,13 +41,15 @@ class Model:
     def loss(cls, predicted, actual): #loss function CHANGE HERE
         return float(actual-predicted)**2
 
-    def run_tests(self, testing_input, testing_answers):
-        if len(testing_input)!=len(testing_answers):
+    def run_tests(self, tests):
+        testing_inputs = tests[0]
+        testing_answers = tests[1]
+        if len(testing_inputs)!=len(testing_answers):
             raise ValueError("test input and output size do not match")
         loss = 0
-        for test_num in range(len(testing_input)):
-            loss+=self.loss(self.forward_pass(testing_input[test_num]), testing_answers[test_num])
-        return loss/float(len(testing_input)) #returns average loss per test
+        for test_num in range(len(testing_inputs)):
+            loss+=self.loss(self.forward_pass(testing_inputs[test_num]), testing_answers[test_num])
+        return loss/float(len(testing_inputs)) #returns average loss per test
     
 
     
