@@ -1,3 +1,4 @@
+import copy
 import numpy as np
 import json
 
@@ -21,6 +22,12 @@ class Model:
         self.struct = struct
         self.weights = weights
         self.biases = biases
+
+    def randomize(self, lower_weight = -1, upper_weight = 1, lower_bias = -1, upper_bias = 1):
+        rng = np.random.default_rng() 
+        for layer in range(len(self.weights)):
+            self.weights[layer]=rng.uniform(lower_weight, upper_weight, (self.weights[layer].shape))
+            self.biases[layer]=rng.uniform(lower_bias, upper_bias, (self.biases[layer].shape))
 
 
     #CALCULATION AND TESTING:

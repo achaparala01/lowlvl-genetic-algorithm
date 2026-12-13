@@ -1,4 +1,6 @@
 from model import Model
+import copy
+import numpy as np
 
 class Genetics:
     def __init__(self):
